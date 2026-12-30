@@ -95,8 +95,9 @@ function next(){
   const tick=()=>{const l=Math.max(0,end-Date.now());t.textContent=Math.ceil(l/1000);bar.style.width=l/(q.t*10)+"%";if(!l)done()};
   tick();timer=setInterval(tick,100);
 }
-function download(file,data){
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download=file;a.click();
+function download(file){
+  const u=URL.createObjectURL(file),a=document.createElement("a");a.href=u;a.download=file.name;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
 }
 async function finish(){
   cur=null;
@@ -104,24 +105,34 @@ async function finish(){
   let r=await get(k);
   if(!r){r={name:st.name,ans:st.ans,left:st.left,over:{}};await put(k,r)}
   st.done=true;await save();
-  $.innerHTML=`<h2>${esc(r.name)}، تاقیکردنەوە تەواو بوو. سوپاس!</h2><p>فایلی وەڵامەکانت دابگرە و بۆ مامۆستای بنێرە.</p><button class="main" id="dl">داگرتنی فایلی وەڵام</button>`;
-  dl.onclick=()=>download(r.name+".json",r);
+  $.innerHTML=`<h2>${esc(r.name)}، تاقیکردنەوە تەواو بوو. سوپاس!</h2><p>فایلی وەڵامەکانت دابگرە و بۆ مامۆستای بنێرە.</p><button class="main" id="sh">ناردن بۆ تێلێگرام</button><button id="dl">داگرتنی فایلی وەڵام</button><button id="cp">کۆپیکردنی وەڵامەکان</button><p id="m"></p>`;
+  const text=JSON.stringify(r),file=new File([text],r.name+".txt",{type:"text/plain"});
+  dl.onclick=()=>download(file);
+  sh.onclick=async()=>{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:r.name})}catch(e){if(e.name!=="AbortError")m.textContent="نەنێردرا. فایلەکە دابگرە یان وەڵامەکان کۆپی بکە."}
+    }else{download(file);m.textContent="فایلەکە دابەزی. لە تێلێگرام وەک فایل هاوپێچی بکە."}
+  };
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(text);m.textContent="کۆپی کرا. لە تێلێگرام Paste بکە."}catch(e){m.textContent="کۆپی نەکرا. فایلەکە دابگرە."}};
 }
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&cur){st.left++}});
 
 async function list(){
   const rows=await results();
-  $.innerHTML=`<h2>قوتابیان (${rows.length})</h2><p id="m">هێنانی فایلی وەڵامی قوتابیان:</p><input id="f" type="file" accept=".json" multiple>
+  $.innerHTML=`<h2>قوتابیان (${rows.length})</h2><p id="m">هێنانی فایلی وەڵامی قوتابیان:</p><input id="f" type="file" accept=".txt,.json" multiple>
+  <input id="pt" placeholder="یان دەقی کۆپیکراو لێرە Paste بکە" dir="ltr">
   <table><tr><th>ناو</th><th>نمرە</th><th>دەرچوون لە پەڕە</th></tr>${rows.map((r,i)=>`<tr><td><button data-i="${i}">${esc(r.name)}</button></td><td>${ALL.filter(q=>mark(r,q.id)).length} / ${ALL.length}</td><td>${+r.left}</td></tr>`).join("")}</table><button id="bk">دەرچوون</button>`;
   bk.onclick=home;
-  f.onchange=async()=>{
+  const load=async files=>{
     let bad=0;
-    for(const file of f.files){
+    for(const file of files){
       try{const r=JSON.parse(await file.text());if(!r.name||!r.ans)throw 0;
         if(!await get("r:"+r.name)) await put("r:"+r.name,{name:String(r.name),ans:r.ans,left:+r.left||0,over:{}})}catch(e){bad++}
     }
     await list(); if(bad) m.textContent=bad+" فایل نەخوێندرایەوە.";
   };
+  f.onchange=()=>load(f.files);
+  pt.onchange=()=>load([new Blob([pt.value])]);
   $.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>detail(rows[b.dataset.i]));
 }
 function detail(r){

@@ -1,0 +1,118 @@
+<!doctype html><html lang="ckb" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تاقیکردنەوەی ئینگلیزی</title>
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#12312b;--acc:#0b6e5f;--line:#b9ccc6;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Tahoma,sans-serif;user-select:none}
+main{max-width:640px;margin:auto;padding:16px}.q{font-size:1.35rem;direction:ltr;text-align:left;white-space:pre-line}
+button,input{font:inherit;width:100%;padding:12px;margin:6px 0;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+button{cursor:pointer}.main{background:var(--acc);color:#fff;border-color:var(--acc)}
+#bar{height:12px;background:var(--acc);border-radius:6px}#t{font-size:2rem;font-weight:bold}
+table{width:100%;border-collapse:collapse;background:var(--card)}td,th{border:1px solid var(--line);padding:6px}.sm{width:auto;padding:2px 14px}
+</style></head><body><main id="app"></main>
+<script>
+const C=(id,q,o,t=5)=>({id,q,o,t});
+const W=(id,q,t=20)=>({id,q,t});
+const bank=["my","his","he","she","am","is","on","in","are"];
+const F=(id,q)=>C(id,q,bank,8);
+const S=[
+[C(1,"What is “Bread” in Kurdish?",["شیر","نان","ئاو"]),C(2,"“Fried eggs” means:",["هێلکەی سوورکراو","گۆشتی سوورکراو","نانی سوورکراو"]),C(3,"A “grocer” is someone who sells:",["houses","cars","food"]),C(4,"“Greedy” means:",["میهرەبان","چاوچنۆک","ماندوو"]),C(5,"“Selfish” means:",["خۆپەرست","بەئەدەب","زیرەک"]),C(6,"“Lazy” means:",["تەمبەڵ","چالاک","خۆشحاڵ"]),C(7,"“I feel blue” means:",["I feel happy","I feel sad","I feel hungry"]),C(8,"“Over the moon” means:",["Very sad","Very happy","Very tired"]),C(9,"“A piece of cake” means:",["Very difficult","Very easy","Very sweet"]),C(10,"“Keep your chin up” means:",["Don’t give up, stay strong","Look down","Go to sleep"],7),C(11,"One woman. Two ____.",["woman","women","womans"])],
+[F(12,"This ____ a pen."),F("13a","____ is a good boy."),F("13b","He is a good boy. ____ name is Ali."),F(14,"These ____ books."),F(15,"I am ____ the bus."),F(16,"I am ____ the car."),F(17,"I ____ bored today."),F(18,"____ is a pronoun for a girl / woman."),C("19a","Please care ____ me.",["about","at","on"]),C("19b","Look ____ me when I speak.",["about","at","on"])],
+[C(20,"What does “Practice makes perfect” mean?",["If you practice a lot, you become good","You are perfect now","Don’t practice"],8),C(21,"What does “It is a piece of cake” mean?",["It is very hard","It is very easy","It is very sweet"],7)],
+["Can you hear me?","You are safe.","Ignore him.","Employee","Prove it to me.","I watch a movie.","I drink coffee.","Can you swim?","Brain","I pray.","I visit my grandmother."].map((x,i)=>W(22+i,"Translate to Kurdish:\n"+x)),
+["I know her good.","People is happy.","I watch a movie yesterday."].map((x,i)=>W(33+i,"Correct the sentence:\n"+x)),
+["Respect","Disrespect","Employee","Brain"].map((x,i)=>C(36+i,"Match: "+x,["بێڕێزی","ڕێز","مێشک","کارمەند"],7)),
+["I / movie / watch / a","coffee / drink / I","grandmother / visit / my / I"].map((x,i)=>W(40+i,"Make a sentence:\n"+x)),
+[W(43,"Explain in your own words:\n“A friend in need is a friend indeed”")]
+];
+const ALL=S.flat();
+const $=document.getElementById("app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const ADMIN="hadya1212";
+const KEY=eval("("+new TextDecoder().decode(Uint8Array.from(atob("ezE6ItmG2KfZhiIsMjoi2YfbjtmE2qnblduMINiz2YjZiNix2qnYsdin2YgiLDM6ImZvb2QiLDQ6ItqG2KfZiNqG2YbbhtqpIiw1OiLYrtuG2b7bldix2LPYqiIsNjoi2KrbldmF2Kjbldq1Iiw3OiJJIGZlZWwgc2FkIiw4OiJWZXJ5IGhhcHB5Iiw5OiJWZXJ5IGVhc3kiLAoxMDoiRG9u4oCZdCBnaXZlIHVwLCBzdGF5IHN0cm9uZyIsMTE6IndvbWVuIiwxMjoiaXMiLCIxM2EiOiJoZSIsIjEzYiI6ImhpcyIsMTQ6ImFyZSIsMTU6Im9uIiwxNjoiaW4iLDE3OiJhbSIsMTg6InNoZSIsIjE5YSI6ImFib3V0IiwiMTliIjoiYXQiLAoyMDoiSWYgeW91IHByYWN0aWNlIGEgbG90LCB5b3UgYmVjb21lIGdvb2QiLDIxOiJJdCBpcyB2ZXJ5IGVhc3kiLAozMzoiaSBrbm93IGhlciB3ZWxsIiwzNDoicGVvcGxlIGFyZSBoYXBweSIsMzU6Imkgd2F0Y2hlZCBhIG1vdmllIHllc3RlcmRheSIsCjM2OiLalduO2LIiLDM3OiLYqNuO2pXbjtiy24wiLDM4OiLaqdin2LHZhduV2YbYryIsMzk6ItmF247YtNqpIiwKNDA6Imkgd2F0Y2ggYSBtb3ZpZSIsNDE6ImkgZHJpbmsgY29mZmVlIiw0MjoiaSB2aXNpdCBteSBncmFuZG1vdGhlciJ9"),c=>c.charCodeAt(0)))+")");
+const clean=s=>String(s||"").toLowerCase().replace(/[.!?]/g,"").replace(/\s+/g," ").trim();
+const mark=(r,id)=>r.over[id]??(id in KEY&&clean(r.ans[id])===clean(KEY[id]));
+const INFO=["هەڵبژاردن: وەڵامی ڕاست هەڵبژێرە","بۆشایی: وشەی گونجاو هەڵبژێرە","Idioms: مانای دەستەواژەکە هەڵبژێرە","وەرگێڕان: بە کوردی تایپ بکە","ڕاستکردنەوە: ڕستە ڕاستەکە تایپ بکە","بەستنەوە: مانای وشەکە هەڵبژێرە","ڕستەسازی: وشەکان ڕیز بکە و ڕستەکە تایپ بکە","ڕوونکردنەوە: بە وشەی خۆت تایپی بکە"];
+const sec=id=>S.findIndex(s=>s.some(q=>q.id===id));
+let st,timer,cur=null;
+const dbp=new Promise((ok,no)=>{const r=indexedDB.open("exam",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=(mode,f)=>dbp.then(db=>new Promise((ok,no)=>{const t=db.transaction("kv",mode),r=f(t.objectStore("kv"));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)}));
+const get=k=>tx("readonly",s=>s.get(k)),put=(k,v)=>tx("readwrite",s=>s.put(v,k)),del=k=>tx("readwrite",s=>s.delete(k));
+const results=()=>tx("readonly",s=>s.getAll(IDBKeyRange.bound("r:","r:\uffff")));
+const save=()=>put("state",st);
+function home(){
+  $.innerHTML=`<h1>تاقیکردنەوەی ئینگلیزی</h1><p>هەر پرسیارێک ٥ بۆ ٢٠ چرکەی هەیە و ناتوانیت بگەڕێیتەوە. لە پەڕەکە دەرمەچۆ.</p>
+  <input id="n" placeholder="ناوی سیانی"><p id="m"></p><button class="main" id="go">دەستپێکردن</button>`;
+  go.onclick=async()=>{
+    const name=n.value.trim().replace(/\s+/g," ");
+    if(name===ADMIN) return list();
+    if(!/^\p{L}[\p{L}\u200c’']*( \p{L}[\p{L}\u200c’']*){2,}$/u.test(name)) return m.textContent="تکایە ناوی سیانی بنووسە.";
+    go.disabled=true;
+    if(await get("r:"+name)){go.disabled=false;return m.textContent="ئەم ناوە پێشتر تاقیکردنەوەی کردووە."}
+    st={name,order:S.flatMap(s=>mix(s).map(q=>q.id)),i:0,ans:{},left:0,seen:-1};await save();next();
+  };
+}
+function next(){
+  clearInterval(timer);
+  if(st.i>=st.order.length) return finish();
+  const q=ALL.find(x=>x.id===st.order[st.i]); 
+  const s=sec(q.id);
+  if(st.seen!==s){
+    save();
+    $.innerHTML=`<h2>ئەمجارە بەم شێوەیە دەیکەین</h2><p>${INFO[s]}</p><p>کاتی هەر پرسیارێک: ${q.t} چرکە</p><button class="main" id="rd">ئامادەم</button>`;
+    rd.onclick=()=>{st.seen=s;next()};return;
+  }
+  cur=q;
+  $.innerHTML=`<p>${st.i+1} / ${st.order.length}</p><div id="t"></div><div id="bar"></div><p class="q" dir="auto">${esc(q.q)}</p><div id="a"></div>`;
+  let val="";
+  const done=()=>{if(cur!==q)return;cur=null;clearInterval(timer);st.ans[q.id]=val;st.i++;save();next()};
+  if(q.o) mix(q.o).forEach(o=>{const b=document.createElement("button");b.textContent=o;b.dir="auto";b.onclick=()=>{val=o;done()};a.append(b)});
+  else{
+    a.innerHTML=`<input id="in" dir="auto" autocomplete="off" autocorrect="off" spellcheck="false"><button class="main" id="ok">دواتر</button>`;
+    const inp=document.getElementById("in");
+    inp.oninput=()=>val=inp.value; inp.onpaste=e=>e.preventDefault();
+    inp.onkeydown=e=>{if(e.key==="Enter")done()}; ok.onclick=done; inp.focus();
+  }
+  // ئەگەر پەڕەکە نوێ بکرێتەوە، ئەم پرسیارە دەسووتێت
+  put("state",{...st,i:st.i+1});
+  const end=Date.now()+q.t*1000;
+  const tick=()=>{const l=Math.max(0,end-Date.now());t.textContent=Math.ceil(l/1000);bar.style.width=l/(q.t*10)+"%";if(!l)done()};
+  tick();timer=setInterval(tick,100);
+}
+function download(file,data){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download=file;a.click();
+}
+async function finish(){
+  cur=null;
+  const k="r:"+st.name;
+  let r=await get(k);
+  if(!r){r={name:st.name,ans:st.ans,left:st.left,over:{}};await put(k,r)}
+  st.done=true;await save();
+  $.innerHTML=`<h2>${esc(r.name)}، تاقیکردنەوە تەواو بوو. سوپاس!</h2><p>فایلی وەڵامەکانت دابگرە و بۆ مامۆستای بنێرە.</p><button class="main" id="dl">داگرتنی فایلی وەڵام</button>`;
+  dl.onclick=()=>download(r.name+".json",r);
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&cur){st.left++}});
+
+async function list(){
+  const rows=await results();
+  $.innerHTML=`<h2>قوتابیان (${rows.length})</h2><p id="m">هێنانی فایلی وەڵامی قوتابیان:</p><input id="f" type="file" accept=".json" multiple>
+  <table><tr><th>ناو</th><th>نمرە</th><th>دەرچوون لە پەڕە</th></tr>${rows.map((r,i)=>`<tr><td><button data-i="${i}">${esc(r.name)}</button></td><td>${ALL.filter(q=>mark(r,q.id)).length} / ${ALL.length}</td><td>${+r.left}</td></tr>`).join("")}</table><button id="bk">دەرچوون</button>`;
+  bk.onclick=home;
+  f.onchange=async()=>{
+    let bad=0;
+    for(const file of f.files){
+      try{const r=JSON.parse(await file.text());if(!r.name||!r.ans)throw 0;
+        if(!await get("r:"+r.name)) await put("r:"+r.name,{name:String(r.name),ans:r.ans,left:+r.left||0,over:{}})}catch(e){bad++}
+    }
+    await list(); if(bad) m.textContent=bad+" فایل نەخوێندرایەوە.";
+  };
+  $.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>detail(rows[b.dataset.i]));
+}
+function detail(r){
+  $.innerHTML=`<button id="bk">گەڕانەوە</button><h2>${esc(r.name)}</h2><p>بۆ گۆڕینی نمرە کرتە لە ✓ یان ✗ بکە.</p><table>${ALL.map(q=>`<tr><td><div class="q">${esc(q.q)}</div><b dir="auto">${esc(r.ans[q.id])||"—"}</b></td><td><button class="sm" data-q="${q.id}">${mark(r,q.id)?"✓":"✗"}</button></td></tr>`).join("")}</table><button id="rm">سڕینەوەی ئەم ئەنجامە</button>`;
+  bk.onclick=list;
+  let sure=false;
+  rm.onclick=async()=>{if(!sure){sure=true;return rm.textContent="دڵنیایت؟ دووبارە کرتە بکە"}await del("r:"+r.name);await del("state");list()};
+  $.querySelectorAll("[data-q]").forEach(b=>b.onclick=async()=>{const id=b.dataset.q;r.over[id]=!mark(r,id);await put("r:"+r.name,r);b.textContent=mark(r,id)?"✓":"✗"});
+}
+get("state").then(s=>{st=s;st&&st.i<st.order.length?next():st&&!st.done?finish():home()}).catch(()=>$.textContent="ئەم وێبگەڕە IndexedDB ناکاتەوە. وێبگەڕێکیتر تاقی بکەرەوە.");
+</script></body></html>

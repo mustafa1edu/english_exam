@@ -1,12 +1,29 @@
 <!doctype html><html lang="ckb" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تاقیکردنەوەی ئینگلیزی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef3f1;--card:#fff;--ink:#12312b;--acc:#0b6e5f;--line:#b9ccc6;--bad:#b3261e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Tahoma,sans-serif;user-select:none}
-main{max-width:640px;margin:auto;padding:16px}.q{font-size:1.35rem;direction:ltr;text-align:left;white-space:pre-line}
-button,input{font:inherit;width:100%;padding:12px;margin:6px 0;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
-button{cursor:pointer}.main{background:var(--acc);color:#fff;border-color:var(--acc)}
-#bar{height:12px;background:var(--acc);border-radius:6px}#t{font-size:2rem;font-weight:bold}
-table{width:100%;border-collapse:collapse;background:var(--card)}td,th{border:1px solid var(--line);padding:6px}.sm{width:auto;padding:2px 14px}
+:root{--ink:#15233f;--blue:#2348c7;--soft:#eaf0ff;--sun:#ffc43d;--line:#d5ddef}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(#2348c7 0 220px,#eef2fb 220px);color:var(--ink);font:500 18px/1.9 Vazirmatn,"Noto Sans Arabic",Tahoma,sans-serif;-webkit-font-smoothing:antialiased;user-select:none}
+main{max-width:640px;margin:32px auto;padding:26px 22px;background:#fff;border-radius:22px;box-shadow:0 18px 50px #15233f2e}
+@media(max-width:680px){main{margin:12px}}
+h1,h2{margin:0 0 12px;line-height:1.6;font-weight:800;text-align:center}h1{font-size:1.8rem;color:var(--blue)}h2{font-size:1.4rem}
+p{margin:8px 0;text-align:center}
+.q{direction:ltr;text-align:left;white-space:pre-line;font-size:1.4rem;font-weight:700;line-height:1.7}
+main>.q{background:var(--soft);border-radius:16px;padding:18px;margin:16px 0}
+button,input{font:inherit;width:100%;padding:13px 18px;margin:6px 0;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+button{cursor:pointer;font-weight:700;transition:background .15s,border-color .15s}
+button:hover{border-color:var(--blue);background:var(--soft)}
+button:focus-visible,input:focus{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.6}
+.main,.main:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.main:hover{filter:brightness(1.1)}
+input{text-align:center}
+#t{width:76px;height:76px;margin:4px auto 12px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:2rem;font-weight:800}
+#bar{height:10px;background:var(--sun);border-radius:9px}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:12px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 4px;text-align:start;overflow-wrap:anywhere}
+td .q{font-size:1rem;font-weight:500}
+td button{padding:4px 10px;margin:0}.sm{width:auto;min-width:48px}
 </style></head><body><main id="app"></main>
 <script>
 const C=(id,q,o,t=5)=>({id,q,o,t});
